@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { info } from './components/navbar/navbar';
+import { catalogue } from './components/catalogue/catalogue.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, info, catalogue],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

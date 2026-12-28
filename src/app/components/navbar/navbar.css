@@ -1,0 +1,7 @@
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--green);color:#fff}
+nav{display:flex;gap:8px}
+nav a{padding:9px 14px;border-radius:8px;font-size:14px;font-weight:500}
+nav a.active{background:var(--soft);color:var(--green)}
+.count{background:#d5eadd;border-radius:20px;padding:1px 8px}
