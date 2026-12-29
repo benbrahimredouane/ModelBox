@@ -1,0 +1,5 @@
+.subtitle{color:var(--muted);margin:4px 0 20px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+dt{font-size:12px;color:var(--muted);margin-top:16px}
+dd{font-weight:700}
+.compare .btn{margin-top:20px}

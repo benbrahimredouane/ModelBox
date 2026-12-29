@@ -1,0 +1,2 @@
+.footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:20px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.footer strong{color:var(--dark)}

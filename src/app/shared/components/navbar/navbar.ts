@@ -4,6 +4,7 @@ import { Component } from "@angular/core";
     selector : 'app-navbar',
     styleUrl : './navbar.css',
     templateUrl: './navbar.html',
+    
    
 })
 export class Nav {};

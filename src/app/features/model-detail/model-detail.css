@@ -1,0 +1,8 @@
+.detail-head{display:flex;gap:12px;align-items:center}
+.detail-head p{font-size:13px;color:var(--muted)}
+.detail-head .btn{margin-left:auto}
+.description{max-width:520px;line-height:1.8;color:var(--muted);margin:24px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stats div{background:var(--bg);border-radius:10px;padding:14px}
+dt{font-size:12px;color:var(--muted);margin-bottom:6px}
+dd{font-weight:700}

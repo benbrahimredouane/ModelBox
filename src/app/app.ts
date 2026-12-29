@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { info } from './components/navbar/navbar';
-import { catalogue } from './components/catalogue/catalogue.component';
+
+import { catalogue } from './features/catalogue/catalogue.component';
+import { Nav } from './shared/components/navbar/navbar';
+import { footer } from './shared/components/footer/footer';
+
 
 @Component({
-  imports: [RouterOutlet, info, catalogue],
+  imports: [catalogue, Nav, footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
