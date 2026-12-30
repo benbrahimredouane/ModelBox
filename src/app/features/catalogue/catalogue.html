@@ -12,41 +12,33 @@
     <div><h2>Catalogue des modèles</h2><p>6 modèles disponibles</p></div>
     <div class="filters">
       <input type="search" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle">
-      <select aria-label="Fournisseur"><option>Tous les fournisseurs</option><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>Meta</option><option>Mistral AI</option></select>
+      <select aria-label="Fournisseur">
+        <option>Tous les fournisseurs</option>
+        @for(p of providers; track p.id){
+          <option value="">{{p.name}}</option>
+        }@empty {
+          <option><h1>emty list </h1></option>
+        }
+          
+      </select>
     </div>
   </div>
 
   <section class="grid">
-    <article class="card">
-      <header><span class="logo">O</span><div><h3>GPT-4o</h3><p>OpenAI</p></div><span class="tag">Multimodal</span></header>
-      <dl><div><dt>Contexte</dt><dd>128K tokens</dd></div><div><dt>Entrée / 1M</dt><dd>2,50 $</dd></div></dl>
+  
+    @for(e of models; track e.id){
+        <article class="card">
+      <header><span class="logo">O</span><div><h3>{{e.name}}</h3><p>{{e.provider}}</p></div><span class="tag">{{e.description}}</span></header>
+      <dl><div><dt>{{e.contextWindow}}</dt><dd>{{e.openWeights}}</dd></div><div><dt>{{e.inputPrice}}</dt><dd>{{e.outputPrice}}</dd></div></dl>
       <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
     </article>
-    <article class="card">
-      <header><span class="logo">A</span><div><h3>Claude 3.5 Sonnet</h3><p>Anthropic</p></div><span class="tag">Multimodal</span></header>
-      <dl><div><dt>Contexte</dt><dd>200K tokens</dd></div><div><dt>Entrée / 1M</dt><dd>3,00 $</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
-    </article>
-    <article class="card">
-      <header><span class="logo">G</span><div><h3>Gemini 1.5 Pro</h3><p>Google</p></div><span class="tag">Multimodal</span></header>
-      <dl><div><dt>Contexte</dt><dd>2M tokens</dd></div><div><dt>Entrée / 1M</dt><dd>1,25 $</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
-    </article>
-    <article class="card">
-      <header><span class="logo">∞</span><div><h3>Llama 3.1 405B</h3><p>Meta</p></div><span class="tag">Texte</span></header>
-      <dl><div><dt>Contexte</dt><dd>128K tokens</dd></div><div><dt>Entrée / 1M</dt><dd>0,00 $</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
-    </article>
-    <article class="card">
-      <header><span class="logo">M</span><div><h3>Mistral Large 2</h3><p>Mistral AI</p></div><span class="tag">Texte</span></header>
-      <dl><div><dt>Contexte</dt><dd>128K tokens</dd></div><div><dt>Entrée / 1M</dt><dd>2,00 $</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
-    </article>
-    <article class="card">
-      <header><span class="logo">O</span><div><h3>GPT-4o mini</h3><p>OpenAI</p></div><span class="tag">Multimodal</span></header>
-      <dl><div><dt>Contexte</dt><dd>128K tokens</dd></div><div><dt>Entrée / 1M</dt><dd>0,15 $</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
-    </article>
+    }@empty{
+      <article>
+      <h1>the list is empty</h1>
+      </article>
+    }
+   
+   
   </section>
 
   <!-- Aucun résultat : retirer "hidden" pour le voir -->
