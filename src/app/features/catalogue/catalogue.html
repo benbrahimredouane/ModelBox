@@ -30,7 +30,8 @@
         <article class="card">
       <header><span class="logo">O</span><div><h3>{{e.name}}</h3><p>{{e.provider}}</p></div><span class="tag">{{e.description}}</span></header>
       <dl><div><dt>{{e.contextWindow}}</dt><dd>{{e.openWeights}}</dd></div><div><dt>{{e.inputPrice}}</dt><dd>{{e.outputPrice}}</dd></div></dl>
-      <div class="actions"><a href="#">Voir la fiche →</a><button class="btn">+ Comparer</button></div>
+      <div class="actions"><button (click)="openDetails()" >Voir la fiche →</button>
+        <button class="btn" [disabled]>+ Comparer</button></div>
     </article>
     }@empty{
       <article>
@@ -45,5 +46,12 @@
   <div class="panel empty" hidden>
     <h2>Aucun modèle trouvé</h2>
     <p>Essayez un autre nom ou un autre fournisseur.</p>
+  </div>
+
+  <div class="modal-overlay"  [hidden]="!showDetails()">
+    <div class="modal-content">
+      <button class="close-button" (click)="closeDetails()">fermer</button>
+      <app-model-detail/>
+    </div>
   </div>
 </main>

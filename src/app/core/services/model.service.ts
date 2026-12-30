@@ -18,6 +18,11 @@ export class ModelService {
             `${this.baseUrl}/models`
         );
     }
+    getModelById(id:number):Observable<Model>{
+        return this.http.get<Model>(
+            this.baseUrl+"/{id}"
+        )
+    }
     getProviders():Observable<Provider[]>{
         return this.http.get<Provider[]>(this.baseUrl+ "/providers");
     }

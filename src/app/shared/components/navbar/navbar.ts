@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 
+
 @Component({
     selector : 'app-navbar',
     styleUrl : './navbar.css',
@@ -7,4 +8,6 @@ import { Component } from "@angular/core";
     
    
 })
-export class Nav {};
+export class Nav {
+  
+};
