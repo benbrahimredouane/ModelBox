@@ -1,0 +1,13 @@
+
+<section class="grid">
+
+  @for (e of models(); track e.id) {
+    <app-model-card [model]="e"></app-model-card>
+  } @empty {
+    <article class="empty">
+      <h2>Aucun modèle disponible</h2>
+      <p>La liste des modèles est vide.</p>
+    </article>
+  }
+
+</section>

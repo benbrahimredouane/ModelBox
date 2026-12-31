@@ -8,71 +8,9 @@
     <div class="cubes" aria-hidden="true"><i></i><i></i><i></i></div>
   </section>
 
-  <div class="toolbar">
-    <div><h2>Catalogue des modèles</h2><p>6 modèles disponibles</p></div>
-    <div class="filters">
-      <input type="search" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle">
-      <select aria-label="Fournisseur">
-        <option>Tous les fournisseurs</option>
-        @for(p of providers; track p.id){
-          <option value="">{{p.name}}</option>
-        }@empty {
-          <option><h1>emty list </h1></option>
-        }
-          
-      </select>
-    </div>
-  </div>
-
-  <section class="grid">
+  <app-search/>
   
-    @for (e of models; track e.id) {
-  <article class="card">
-
-    <header>
-      <span class="logo">O</span>
-      <div>
-        <h3>{{ e.name }}</h3>
-        <p>{{ e.provider }}</p>
-      </div>
-      <span class="tag">{{ e.status }}</span>
-    </header>
-    <dl>
-      <div>
-        <dt>Context Window</dt>
-        <dd>{{ e.contextWindow }}</dd>
-      </div>
-      <div>
-        <dt>Open Weights</dt>
-        <dd>{{ e.openWeights ? 'Yes' : 'No' }}</dd>
-      </div>
-      <div>
-        <dt>Input Price</dt>
-        <dd>{{ e.inputPrice }}</dd>
-      </div>
-      <div>
-        <dt>Output Price</dt>
-        <dd>{{ e.outputPrice }}</dd>
-      </div>
-    </dl>
-    <div class="actions">
-      <button class="btn btn-primary" (click)="openDetails(e)">
-        Voir la fiche →
-      </button>
-      <button class="btn" disabled>
-        + Comparer
-      </button>
-    </div>
-
-  </article>
-} @empty {
-  <article class="empty">
-    <h2>Aucun modèle disponible</h2>
-    <p>La liste des modèles est vide.</p>
-  </article>
-}
-   
-  </section>
+  <app-model-list/>
 
   <!-- Aucun résultat : retirer "hidden" pour le voir -->
   <div class="panel empty" hidden>
@@ -80,12 +18,5 @@
     <p>Essayez un autre nom ou un autre fournisseur.</p>
   </div>
 
-  @if(selectedModel && showDetails()){ &
-  <div class="modal-overlay"  [hidden]="!showDetails()">
-    <div class="modal-content">
-      <button class="close-button" (click)="closeDetails()">✕</button>
-      <app-model-detail [model]="selectedModel"/>
-    </div>
-  </div>
-}
+
 </main> 

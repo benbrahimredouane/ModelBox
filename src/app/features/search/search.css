@@ -1,0 +1,61 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin: 36px 0 18px;
+}
+
+.toolbar h2 {
+  margin-bottom: 5px;
+}
+
+.toolbar p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.filters input,
+.filters select {
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+  font: 14px "DM Sans", Arial, sans-serif;
+}
+
+.filters input {
+  width: min(260px, 100%);
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(47 125 91 / 10%);
+}
+
+@media (max-width: 640px) {
+ .toolbar {
+    align-items: stretch;
+    margin-top: 28px;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+}

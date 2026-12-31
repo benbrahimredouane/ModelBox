@@ -1,0 +1,31 @@
+.not-found-page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.not-found-panel {
+  width: min(100%, 560px);
+  padding: clamp(28px, 6vw, 52px);
+  text-align: center;
+}
+
+.error-code {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: clamp(52px, 10vw, 76px);
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.not-found-panel h1 {
+  margin-bottom: 10px;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.not-found-panel p {
+  margin-bottom: 24px;
+  color: var(--muted);
+}

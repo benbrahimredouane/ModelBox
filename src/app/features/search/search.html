@@ -1,0 +1,14 @@
+  <div class="toolbar">
+    <div><h2>Catalogue des modèles</h2><p>6 modèles disponibles</p></div>
+    <div class="filters">
+      <input type="search" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle">
+      <select aria-label="Fournisseur">
+        <option>Tous les fournisseurs</option>
+        @for(p of providers(); track p.id){
+          <option value="">{{p.name}}</option>
+        }@empty {
+          <option><h1>emty list </h1></option>
+        }
+      </select>
+    </div>
+  </div>

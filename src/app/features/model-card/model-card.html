@@ -1,0 +1,39 @@
+
+    <article class="card">
+
+      <header>
+        <span class="logo">O</span>
+        <div>
+          <h3>{{ model().name }}</h3>
+          <p>{{ model().provider }}</p>
+        </div>
+        <span class="tag">{{ model().status }}</span>
+      </header>
+      <dl>
+        <div>
+          <dt>Context Window</dt>
+          <dd>{{ model().contextWindow }}</dd>
+        </div>
+        <div>
+          <dt>Open Weights</dt>
+          <dd>{{ model().openWeights ? 'Yes' : 'No' }}</dd>
+        </div>
+        <div>
+          <dt>Input Price</dt>
+          <dd>{{ model().inputPrice }}</dd>
+        </div>
+        <div>
+          <dt>Output Price</dt>
+          <dd>{{ model().outputPrice }}</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-primary" [routerLink]="['/model-detail',model().id]">
+          Voir la fiche →
+        </a>
+        <button class="btn" disabled>
+          + Comparer
+        </button>
+      </div>
+
+    </article> 

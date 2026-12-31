@@ -6,7 +6,7 @@ import { DatePipe , DecimalPipe} from "@angular/common";
     selector:'app-model-detail',
     templateUrl:'./model-detail.html',
     styleUrl:'./model-detail.css',
-    imports : [DatePipe , DecimalPipe]
+    imports : []
 })
 
 export class ModelDetail {
