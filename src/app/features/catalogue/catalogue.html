@@ -26,19 +26,51 @@
 
   <section class="grid">
   
-    @for(e of models; track e.id){
-        <article class="card">
-      <header><span class="logo">O</span><div><h3>{{e.name}}</h3><p>{{e.provider}}</p></div><span class="tag">{{e.description}}</span></header>
-      <dl><div><dt>{{e.contextWindow}}</dt><dd>{{e.openWeights}}</dd></div><div><dt>{{e.inputPrice}}</dt><dd>{{e.outputPrice}}</dd></div></dl>
-      <div class="actions"><button (click)="openDetails()" >Voir la fiche →</button>
-        <button class="btn" [disabled]>+ Comparer</button></div>
-    </article>
-    }@empty{
-      <article>
-      <h1>the list is empty</h1>
-      </article>
-    }
-   
+    @for (e of models; track e.id) {
+  <article class="card">
+
+    <header>
+      <span class="logo">O</span>
+      <div>
+        <h3>{{ e.name }}</h3>
+        <p>{{ e.provider }}</p>
+      </div>
+      <span class="tag">{{ e.status }}</span>
+    </header>
+    <dl>
+      <div>
+        <dt>Context Window</dt>
+        <dd>{{ e.contextWindow }}</dd>
+      </div>
+      <div>
+        <dt>Open Weights</dt>
+        <dd>{{ e.openWeights ? 'Yes' : 'No' }}</dd>
+      </div>
+      <div>
+        <dt>Input Price</dt>
+        <dd>{{ e.inputPrice }}</dd>
+      </div>
+      <div>
+        <dt>Output Price</dt>
+        <dd>{{ e.outputPrice }}</dd>
+      </div>
+    </dl>
+    <div class="actions">
+      <button class="btn btn-primary" (click)="openDetails(e)">
+        Voir la fiche →
+      </button>
+      <button class="btn" disabled>
+        + Comparer
+      </button>
+    </div>
+
+  </article>
+} @empty {
+  <article class="empty">
+    <h2>Aucun modèle disponible</h2>
+    <p>La liste des modèles est vide.</p>
+  </article>
+}
    
   </section>
 
@@ -48,10 +80,12 @@
     <p>Essayez un autre nom ou un autre fournisseur.</p>
   </div>
 
+  @if(selectedModel && showDetails()){ &
   <div class="modal-overlay"  [hidden]="!showDetails()">
     <div class="modal-content">
-      <button class="close-button" (click)="closeDetails()">fermer</button>
-      <app-model-detail/>
+      <button class="close-button" (click)="closeDetails()">✕</button>
+      <app-model-detail [model]="selectedModel"/>
     </div>
   </div>
-</main>
+}
+</main> 

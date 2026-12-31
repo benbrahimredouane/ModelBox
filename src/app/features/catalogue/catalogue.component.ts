@@ -22,6 +22,8 @@ export class Catalogue implements OnInit {
       models : Model[] = [];
 
       showDetails = signal(false);
+
+      selectedModel : Model | null = null
      
 
       ngOnInit():void{
@@ -48,8 +50,9 @@ export class Catalogue implements OnInit {
             }
         })
       }
-      openDetails(){
+      openDetails(model :Model){
         this.showDetails.set(true);
+        this.selectedModel = model;
       }
       closeDetails(){
         this.showDetails.set(false);

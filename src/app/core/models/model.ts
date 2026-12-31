@@ -1,13 +1,13 @@
 export interface Model{
     id: number,
-    name: String,
-    provider:String,
-    type: String,
+    name: string,
+    provider:string,
+    type: string,
     contextWindow: number,
     inputPrice: number,
     outputPrice: number,
     releasedAt: Date,
-    status: String,
+    status: string,
     openWeights: boolean,
-    description: String
+    description: string
 }
