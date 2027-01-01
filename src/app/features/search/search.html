@@ -2,12 +2,13 @@
     <div><h2>Catalogue des modèles</h2><p>6 modèles disponibles</p></div>
     <div class="filters">
       <input type="search" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle">
-      <select aria-label="Fournisseur">
-        <option>Tous les fournisseurs</option>
+     
+      <select  #select aria-label="Fournisseur" (change)="onProviderChange(select.value)" >
+        <option value="All">Tous les fournisseurs</option>
         @for(p of providers(); track p.id){
-          <option value="">{{p.name}}</option>
+          <option [value]="p.name"  >{{p.name}}</option>
         }@empty {
-          <option><h1>emty list </h1></option>
+          <option disabled >emty list</option>
         }
       </select>
     </div>

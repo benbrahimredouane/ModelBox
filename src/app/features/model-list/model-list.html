@@ -1,7 +1,7 @@
 
 <section class="grid">
 
-  @for (e of models(); track e.id) {
+  @for (e of filterd(); track e.id) {
     <app-model-card [model]="e"></app-model-card>
   } @empty {
     <article class="empty">

@@ -8,9 +8,9 @@
     <div class="cubes" aria-hidden="true"><i></i><i></i><i></i></div>
   </section>
 
-  <app-search/>
-  
-  <app-model-list/>
+  <app-search (providerChange)="onProviderSelected($event)" />
+
+  <app-model-list [provider]="selectedprovider()" />
 
   <!-- Aucun résultat : retirer "hidden" pour le voir -->
   <div class="panel empty" hidden>

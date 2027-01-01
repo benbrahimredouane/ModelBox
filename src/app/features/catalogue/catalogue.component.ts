@@ -17,5 +17,15 @@ import { ModelList } from "../model-list/model-list";
    
 })
 export class Catalogue {
+
+  selectedprovider = signal<string>('All')
+
+
+  onProviderSelected(provider : string){
+
+    this.selectedprovider.set(provider);
+    console.log(this.selectedprovider()); 
+
+  }
   
 }
